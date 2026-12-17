@@ -1,0 +1,22 @@
+[Unit]
+Description=KIT_VERSION
+After=network.target
+
+[Service]
+Type=simple
+User=changedetection-sso
+Group=changedetection-sso
+ExecStart=/usr/local/changedetection-sso/bin/changedetection-sso
+Environment=DATA_DIR=/usr/local/changedetection-sso/data
+MemoryMax=256M
+CPUQuota=50%
+LimitNOFILE=65536
+LimitNPROC=128
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/usr/local/changedetection-sso/data /usr/local/changedetection-sso/logs /var/api -/tmp/api
+PrivateDevices=true
+
+[Install]
+WantedBy=multi-user.target

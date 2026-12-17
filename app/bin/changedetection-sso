@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/bin/python3 /usr/local/changedetection-sso/bin/gateway_server.py --app changedetection-sso --adapter changedetection
